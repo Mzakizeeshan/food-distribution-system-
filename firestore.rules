@@ -8,11 +8,23 @@ service cloud.firestore {
       allow write: if request.auth != null && (request.auth.uid == userId || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','super_admin']);
     }
 
-    // foodSchedules: staff/admin/super_admin can read; only admin/super_admin can write
+    // foodSchedules: staff/admin/super_admin can read. Admin/Super Admin can create/update/delete. Staff may only mark a schedule as distributed.
     match /foodSchedules/{scheduleId} {
       allow read: if request.auth != null && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['staff','admin','super_admin']);
       allow create: if request.auth != null && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','super_admin']);
-      allow update, delete: if request.auth != null && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','super_admin']);
+      // Admins and Super Admins can update/delete any fields. Staff can only set distributedStatus from false to true and must set distributedBy and distributedAt.
+      allow update: if request.auth != null && (
+        // Admins and Super Admins can update arbitrary fields
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','super_admin']
+        ||
+        // Staff may only mark as distributed (cannot alter other fields)
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'staff'
+          && resource.data.distributedStatus != true
+          && request.resource.data.distributedStatus == true
+          && request.resource.data.distributedBy == request.auth.uid
+          && request.resource.data.distributedAt is timestamp)
+      );
+      allow delete: if request.auth != null && (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','super_admin']);
     }
 
     // distributionCenters: anyone authenticated can read; only admin/super_admin can write

@@ -120,23 +120,23 @@ const PackagesDistributed = () => {
     <Layout>
       <div className="space-y-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <h1 className="text-3xl font-bold text-gray-800">Packages Distributed</h1>
-          <div className="flex items-center gap-3">
-            <div className="text-sm">
-              <div className="text-gray-600">Total Packages Distributed</div>
-              <div className="text-2xl font-bold">{totalDistributed}</div>
+          <h1 className="text-3xl font-semibold text-gray-900">Packages Distributed</h1>
+          <div className="flex items-center gap-6">
+            <div className="text-sm text-muted">
+              <div className="">Total Packages Distributed</div>
+              <div className="text-2xl font-bold text-gray-900">{totalDistributed}</div>
             </div>
-            <div className="text-sm">
-              <div className="text-gray-600">Packages Distributed Today</div>
-              <div className="text-2xl font-bold">{distributedToday}</div>
+            <div className="text-sm text-muted">
+              <div className="">Packages Distributed Today</div>
+              <div className="text-2xl font-bold text-gray-900">{distributedToday}</div>
             </div>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-lg shadow-md p-4">
+        <div className="card p-4">
           <div className="flex items-center justify-between mb-3">
-            <div className="text-sm text-gray-700">Filters</div>
+            <div className="text-sm text-muted">Filters</div>
             {isStaff && (
               <div className="text-xs text-blue-600 font-medium">You have read-only access to distributed packages</div>
             )}
@@ -144,8 +144,8 @@ const PackagesDistributed = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm text-gray-600 mb-2">Date Filter</label>
-              <select className="w-full px-3 py-2 border rounded" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)}>
+              <label className="block text-sm text-muted mb-2">Date Filter</label>
+              <select className="w-full input" value={dateFilter} onChange={(e) => setDateFilter(e.target.value)}>
                 <option value="all">All</option>
                 <option value="today">Today</option>
                 <option value="week">This Week</option>
@@ -154,8 +154,8 @@ const PackagesDistributed = () => {
             </div>
 
             <div>
-              <label className="block text-sm text-gray-600 mb-2">Distribution Center</label>
-              <select className="w-full px-3 py-2 border rounded" value={centerFilter} onChange={(e) => setCenterFilter(e.target.value)}>
+              <label className="block text-sm text-muted mb-2">Distribution Center</label>
+              <select className="w-full input" value={centerFilter} onChange={(e) => setCenterFilter(e.target.value)}>
                 <option value="">All Centers</option>
                 {availableCenters.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
@@ -164,12 +164,12 @@ const PackagesDistributed = () => {
             {dateFilter === 'custom' && (
               <div className="flex gap-2">
                 <div>
-                  <label className="block text-sm text-gray-600 mb-2">Start</label>
-                  <input type="date" className="px-3 py-2 border rounded" value={customRange.start} onChange={(e) => setCustomRange({...customRange, start: e.target.value})} />
+                  <label className="block text-sm text-muted mb-2">Start</label>
+                  <input type="date" className="input" value={customRange.start} onChange={(e) => setCustomRange({...customRange, start: e.target.value})} />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-600 mb-2">End</label>
-                  <input type="date" className="px-3 py-2 border rounded" value={customRange.end} onChange={(e) => setCustomRange({...customRange, end: e.target.value})} />
+                  <label className="block text-sm text-muted mb-2">End</label>
+                  <input type="date" className="input" value={customRange.end} onChange={(e) => setCustomRange({...customRange, end: e.target.value})} />
                 </div>
               </div>
             )}
@@ -177,20 +177,20 @@ const PackagesDistributed = () => {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-lg shadow-md overflow-auto">
+        <div className="card overflow-auto">
           <div className="p-4 border-b">
             <h2 className="text-lg font-semibold">Distributed Packages</h2>
-            <p className="text-sm text-gray-500 mt-1">Showing {filtered.length} of {totalDistributed} distributed packages</p>
+            <p className="text-sm text-muted mt-1">Showing {filtered.length} of {totalDistributed} distributed packages</p>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-200 table">
+              <thead className="bg-transparent">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Beneficiary Name</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CNIC</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Distribution Center</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Beneficiary Name</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">CNIC</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Distribution Center</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Date & Time</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Status</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
@@ -201,7 +201,7 @@ const PackagesDistributed = () => {
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{item.distributionCenter}</td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatDateTime(item.pickupDate, item.pickupTime)}</td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${item.distributedStatus ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
+                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${item.distributedStatus ? 'badge-success' : 'bg-yellow-100 text-yellow-800'}`}>
                         {item.distributedStatus ? 'Distributed' : 'Pending'}
                       </span>
                     </td>

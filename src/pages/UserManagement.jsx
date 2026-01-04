@@ -181,39 +181,39 @@ const UserManagement = () => {
     <Layout>
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-          <h1 className="text-3xl font-bold text-gray-800">User Management</h1>
+          <h1 className="text-3xl font-semibold text-gray-900">User Management</h1>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="bg-primary text-white px-4 sm:px-6 py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors mt-3 sm:mt-0 w-full sm:w-auto text-center"
+            className="btn-primary px-4 sm:px-6 py-2 rounded-md font-semibold mt-3 sm:mt-0 w-full sm:w-auto text-center"
           >
             + Create User
           </button>
         </div>
 
         {/* Users Table */}
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
+        <div className="card overflow-hidden">
           {/* Mobile: card list */}
           <div className="md:hidden p-4 space-y-3">
             {users.map((user) => (
-              <div key={user.id} className="border border-gray-200 rounded-lg p-3 bg-white shadow-sm">
+              <div key={user.id} className="card p-3">
                 <div className="flex justify-between items-start">
                   <div>
                     <div className="text-sm font-medium text-gray-900">{user.name}</div>
-                    <div className="text-xs text-gray-500 break-words">{user.email}</div>
+                    <div className="text-xs text-muted break-words">{user.email}</div>
                   </div>
                   <div>
-                    <div className={`px-2 py-1 text-xs font-semibold rounded-full ${user.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>{user.status}</div>
+                    <div className={`px-2 py-1 text-xs font-semibold rounded-full ${user.status === 'active' ? 'badge-success' : 'bg-red-100 text-red-800'}`}>{user.status}</div>
                   </div>
                 </div>
                 <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <div className="flex items-center gap-2">
                     {user.role === 'super_admin' ? (
-                      <span className="text-sm capitalize text-gray-700">{user.role.replace('_', ' ')}</span>
+                      <span className="text-sm capitalize text-muted">{user.role.replace('_', ' ')}</span>
                     ) : (
                       <select
                         value={user.role}
                         onChange={(e) => handleRoleChange(user.id, e.target.value)}
-                        className="px-2 py-1 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm capitalize bg-white"
+                        className="px-2 py-1 input text-sm capitalize bg-white"
                       >
                         <option value="admin">Admin</option>
                         <option value="staff">Staff</option>
@@ -223,7 +223,7 @@ const UserManagement = () => {
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleToggleStatus(user.id, user.status)}
-                      className={`text-sm font-medium ${user.status === 'active' ? 'text-red-600 hover:text-red-900' : 'text-green-600 hover:text-green-900'}`}
+                      className={`text-sm font-medium ${user.status === 'active' ? 'text-red-600 hover:text-red-900' : 'text-primary hover-text-primary-600'}`}
                     >
                       {user.status === 'active' ? 'Deactivate' : 'Activate'}
                     </button>
@@ -273,11 +273,11 @@ const UserManagement = () => {
                       )}
                     </td>
                     <td className="px-4 sm:px-6 py-4 whitespace-normal">
-                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>{user.status}</span>
+                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.status === 'active' ? 'badge-success' : 'bg-red-100 text-red-800'}`}>{user.status}</span>
                     </td>
                     <td className="px-4 sm:px-6 py-4 whitespace-normal text-sm font-medium">
                       <div className="flex items-center gap-4">
-                        <button onClick={() => handleToggleStatus(user.id, user.status)} className={`${user.status === 'active' ? 'text-red-600 hover:text-red-900' : 'text-green-600 hover:text-green-900'}`}>{user.status === 'active' ? 'Deactivate' : 'Activate'}</button>
+                        <button onClick={() => handleToggleStatus(user.id, user.status)} className={`${user.status === 'active' ? 'text-red-600 hover:text-red-900' : 'text-primary hover-text-primary-600'}`}>{user.status === 'active' ? 'Deactivate' : 'Activate'}</button>
                         {user.role !== 'super_admin' && (
                           <button onClick={() => handleDeleteUser(user.id)} className="text-red-600 hover:text-red-900">Delete</button>
                         )}
@@ -293,54 +293,46 @@ const UserManagement = () => {
         {/* Create User Modal */}
         {showCreateModal && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-6 w-full max-w-md">
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">Create User</h2>
+            <div className="card p-6 w-full max-w-md">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">Create User</h2>
               <form onSubmit={handleCreateUser} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Name
-                  </label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Name</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="input w-full"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email
-                  </label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
                   <input
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="input w-full"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Password
-                  </label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Password</label>
                   <input
                     type="password"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     required
                     minLength={6}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="input w-full"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Role
-                  </label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Role</label>
                   <select
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="input w-full"
                   >
                     <option value="admin">Admin</option>
                     <option value="staff">Staff</option>
@@ -349,14 +341,14 @@ const UserManagement = () => {
                 <div className="flex space-x-3">
                   <button
                     type="submit"
-                    className="flex-1 bg-primary text-white py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors"
+                    className="btn-primary flex-1 py-2 rounded-md font-semibold"
                   >
                     Create
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowCreateModal(false)}
-                    className="flex-1 bg-gray-200 text-gray-800 py-2 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+                    className="flex-1 bg-gray-100 text-gray-800 py-2 rounded-md font-semibold hover:bg-gray-200 transition-colors"
                   >
                     Cancel
                   </button>

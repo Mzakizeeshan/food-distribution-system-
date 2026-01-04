@@ -143,14 +143,12 @@ const RegisterBeneficiary = () => {
   return (
     <Layout>
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-800 mb-6">Register Beneficiary</h1>
+        <h1 className="text-3xl font-semibold text-gray-900 mb-6">Register Beneficiary</h1>
 
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="card p-6">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                CNIC <span className="text-red-500">*</span>
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">CNIC <span className="text-red-500">*</span></label>
               <input
                 type="text"
                 name="cnic"
@@ -159,15 +157,13 @@ const RegisterBeneficiary = () => {
                 required
                 maxLength={13}
                 placeholder="Enter 13-digit CNIC"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="input w-full"
               />
-              <p className="text-xs text-gray-500 mt-1">{formData.cnic.length}/13 digits</p>
+              <p className="text-xs text-muted mt-1">{formData.cnic.length}/13 digits</p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Name <span className="text-red-500">*</span>
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Name <span className="text-red-500">*</span></label>
               <input
                 type="text"
                 name="name"
@@ -175,14 +171,12 @@ const RegisterBeneficiary = () => {
                 onChange={handleChange}
                 required
                 placeholder="Enter full name"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="input w-full"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Phone <span className="text-red-500">*</span>
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Phone <span className="text-red-500">*</span></label>
               <input
                 type="text"
                 name="phone"
@@ -190,14 +184,12 @@ const RegisterBeneficiary = () => {
                 onChange={handleChange}
                 required
                 placeholder="Enter phone number"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="input w-full"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Address <span className="text-red-500">*</span>
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Address <span className="text-red-500">*</span></label>
               <textarea
                 name="address"
                 value={formData.address}
@@ -205,14 +197,12 @@ const RegisterBeneficiary = () => {
                 required
                 rows={3}
                 placeholder="Enter full address"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="input w-full"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Number of Family Members <span className="text-red-500">*</span>
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Number of Family Members <span className="text-red-500">*</span></label>
               <input
                 type="number"
                 name="familyMembers"
@@ -221,20 +211,18 @@ const RegisterBeneficiary = () => {
                 required
                 min="1"
                 placeholder="Enter number of family members"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="input w-full"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Income Level <span className="text-red-500">*</span>
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Income Level <span className="text-red-500">*</span></label>
               <select
                 name="incomeLevel"
                 value={formData.incomeLevel}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                className="input w-full"
               >
                 <option value="Very Low">Very Low</option>
                 <option value="Low">Low</option>
@@ -245,7 +233,7 @@ const RegisterBeneficiary = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-primary w-full py-3 rounded-md font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? 'Registering...' : 'Register Beneficiary'}
             </button>

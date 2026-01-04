@@ -189,11 +189,11 @@ const Beneficiaries = () => {
     <Layout>
       <div className="space-y-6">
         <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold text-gray-800">Beneficiaries</h1>
+          <h1 className="text-3xl font-semibold text-gray-900">Beneficiaries</h1>
           {(isAdmin || (isStaff && userData?.canCreateBeneficiaries !== false)) && (
             <Link
               to="/register-beneficiary"
-              className="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors"
+              className="btn-primary px-4 py-2 rounded-md font-semibold"
             >
               + Register New
             </Link>
@@ -201,7 +201,7 @@ const Beneficiaries = () => {
         </div>
 
         {/* Search */}
-        <div className="bg-white rounded-lg shadow-md p-4 beneficiaries-search-container">
+        <div className="card beneficiaries-search-container">
           {/* Prevent accidental navigation by ensuring the search isn't part of any form submission */}
           <form onSubmit={(e) => e.preventDefault()} className="relative">
             <input
@@ -214,13 +214,13 @@ const Beneficiaries = () => {
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); } }}
               placeholder="Search by name, CNIC, or phone..."
               aria-label="Search beneficiaries"
-              className="w-full px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+              className="input w-full pr-10"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted hover:text-gray-700"
                 title="Clear search"
               >
                 ✕
@@ -228,39 +228,39 @@ const Beneficiaries = () => {
             )}
           </form>
           {searchTerm && (
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="text-xs text-muted mt-2">
               Showing {filteredBeneficiaries.length} of {beneficiaries.length} beneficiaries
             </p>
           )}
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
+        <div className="card overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-200 table">
+              <thead className="bg-transparent">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     CNIC
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Name
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Phone
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Family Members
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                     Income Level
                   </th>
                   {isAdmin && (
                     <>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                         Status
                       </th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">
                         Actions
                       </th>
                     </>
@@ -279,7 +279,7 @@ const Beneficiaries = () => {
                           type="text"
                           value={editForm.name}
                           onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                          className="w-full px-2 py-1 border border-gray-300 rounded"
+                          className="w-full px-2 py-1 input"
                         />
                       ) : (
                         beneficiary.name
@@ -291,7 +291,7 @@ const Beneficiaries = () => {
                           type="text"
                           value={editForm.phone}
                           onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                          className="w-full px-2 py-1 border border-gray-300 rounded"
+                          className="w-full px-2 py-1 input"
                         />
                       ) : (
                         beneficiary.phone
@@ -303,7 +303,7 @@ const Beneficiaries = () => {
                           type="number"
                           value={editForm.familyMembers}
                           onChange={(e) => setEditForm({ ...editForm, familyMembers: parseInt(e.target.value) })}
-                          className="w-full px-2 py-1 border border-gray-300 rounded"
+                          className="w-full px-2 py-1 input"
                         />
                       ) : (
                         beneficiary.familyMembers
@@ -314,7 +314,7 @@ const Beneficiaries = () => {
                         <select
                           value={editForm.incomeLevel}
                           onChange={(e) => setEditForm({ ...editForm, incomeLevel: e.target.value })}
-                          className="w-full px-2 py-1 border border-gray-300 rounded"
+                          className="w-full px-2 py-1 input"
                         >
                           <option value="Very Low">Very Low</option>
                           <option value="Low">Low</option>
@@ -331,7 +331,7 @@ const Beneficiaries = () => {
                             <span
                               className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
                                 beneficiary.status === 'approved'
-                                  ? 'bg-green-100 text-green-800'
+                                  ? 'badge-success'
                                   : beneficiary.status === 'rejected'
                                   ? 'bg-red-100 text-red-800'
                                   : 'bg-gray-100 text-gray-800'
@@ -350,7 +350,7 @@ const Beneficiaries = () => {
                           <>
                             <button
                               onClick={() => handleSaveEdit(beneficiary.id)}
-                              className="text-green-600 hover:text-green-900"
+                              className="text-primary hover-text-primary-600"
                             >
                               Save
                             </button>
@@ -375,7 +375,7 @@ const Beneficiaries = () => {
                               className={`${
                                 (beneficiary.status === 'approved' || beneficiary.status === 'rejected')
                                   ? 'text-gray-400 cursor-not-allowed'
-                                  : 'text-green-600 hover:text-green-900 hover:bg-green-50'
+                                  : 'text-primary hover-text-primary-600 hover-bg-primary-05' 
                               } px-3 py-1 rounded transition-colors`}
                               title={beneficiary.status === 'approved' ? 'Already approved' : (beneficiary.status === 'rejected' ? 'Cannot approve a rejected beneficiary' : 'Approve beneficiary')}
                             >

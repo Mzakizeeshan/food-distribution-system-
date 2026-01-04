@@ -206,22 +206,20 @@ const FoodScheduling = () => {
   return (
     <Layout>
       <div className="space-y-6">
-        <h1 className="text-3xl font-bold text-gray-800">Food Scheduling</h1>
+        <h1 className="text-3xl font-semibold text-gray-900">Food Scheduling</h1>
 
         {/* Schedule Form (only for admin/super_admin) */}
         {!isStaff ? (
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-xl font-semibold text-gray-800 mb-4">Create New Schedule</h2>
+          <div className="card p-6">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4">Create New Schedule</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Select Beneficiary (CNIC) <span className="text-red-500">*</span>
-                </label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Select Beneficiary (CNIC) <span className="text-red-500">*</span></label>
                 <select
                   value={formData.cnic}
                   onChange={(e) => setFormData({ ...formData, cnic: e.target.value })}
                   required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full input"
                 >
                   <option value="">Select a beneficiary</option>
                   {unscheduledBeneficiaries.length === 0 ? (
@@ -238,43 +236,37 @@ const FoodScheduling = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Pickup Date <span className="text-red-500">*</span>
-                  </label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Pickup Date <span className="text-red-500">*</span></label>
                   <input
                     type="date"
                     value={formData.pickupDate}
                     onChange={(e) => setFormData({ ...formData, pickupDate: e.target.value })}
                     required
                     min={new Date().toISOString().split('T')[0]}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Pickup Time <span className="text-red-500">*</span>
-                  </label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Pickup Time <span className="text-red-500">*</span></label>
                   <input
                     type="time"
                     value={formData.pickupTime}
                     onChange={(e) => setFormData({ ...formData, pickupTime: e.target.value })}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full input"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Distribution Center <span className="text-red-500">*</span>
-                </label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Distribution Center <span className="text-red-500">*</span></label>
                 {availableCenters.length > 0 ? (
                   <select
                     value={formData.distributionCenter}
                     onChange={(e) => setFormData({ ...formData, distributionCenter: e.target.value })}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                    className="w-full input"
                   >
                     <option value="">Select a distribution center</option>
                     {availableCenters.map((center) => (
@@ -282,7 +274,7 @@ const FoodScheduling = () => {
                     ))}
                   </select>
                 ) : (
-                  <div className="text-sm text-gray-500">
+                  <div className="text-sm text-muted">
                     No distribution centers available. Please add centers first or contact an administrator.
                   </div>
                 )}
@@ -291,41 +283,41 @@ const FoodScheduling = () => {
               <button
                 type="submit"
                 disabled={loading || availableCenters.length === 0 || unscheduledBeneficiaries.length === 0}
-                className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-primary w-full py-3 rounded-md font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? 'Creating Schedule...' : 'Generate Token & Schedule'}
               </button>
             </form>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-xl font-semibold text-gray-800 mb-4">Schedules (Read-only)</h2>
-            <p className="text-sm text-gray-500">You have read-only access to scheduling. Please contact an administrator to create or modify schedules.</p>
+          <div className="card p-6">
+            <h2 className="text-xl font-semibold text-gray-900 mb-4">Schedules (Read-only)</h2>
+            <p className="text-sm text-muted">You have read-only access to scheduling. Please contact an administrator to create or modify schedules.</p>
           </div>
         )}
 
         {/* Distribution Centers View (when view=centers) */}
         {viewParam === 'centers' && (
-          <div className="bg-white rounded-lg shadow-md overflow-hidden">
-            <div className="p-6 border-b border-gray-200">
-              <h2 className="text-xl font-semibold text-gray-800">Active Distribution Centers</h2>
-              <p className="text-sm text-gray-600 mt-1">Total: {distributionCenters.length} centers</p>
+          <div className="card overflow-hidden">
+            <div className="p-6 border-b border-gray-100">
+              <h2 className="text-xl font-semibold text-gray-900">Active Distribution Centers</h2>
+              <p className="text-sm text-muted mt-1">Total: {distributionCenters.length} centers</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-6">
               {distributionCenters.map((center, index) => (
                 <div key={index} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
-                  <h3 className="font-semibold text-gray-800 mb-3">{center.name}</h3>
+                  <h3 className="font-semibold text-gray-900 mb-3">{center.name}</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Total Schedules:</span>
+                      <span className="text-muted">Total Schedules:</span>
                       <span className="font-medium">{center.totalSchedules}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Distributed:</span>
-                      <span className="font-medium text-green-600">{center.distributed}</span>
+                      <span className="text-muted">Distributed:</span>
+                      <span className="font-medium text-primary-600">{center.distributed}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-600">Pending:</span>
+                      <span className="text-muted">Pending:</span>
                       <span className="font-medium text-yellow-600">{center.pending}</span>
                     </div>
                   </div>
@@ -333,7 +325,7 @@ const FoodScheduling = () => {
               ))}
             </div>
             {distributionCenters.length === 0 && (
-              <div className="text-center py-12 text-gray-500">
+              <div className="text-center py-12 text-muted">
                 No distribution centers found
               </div>
             )}
@@ -341,35 +333,21 @@ const FoodScheduling = () => {
         )}
 
         {/* Schedules List */}
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
-          <div className="p-6 border-b border-gray-200">
-            <h2 className="text-xl font-semibold text-gray-800">Scheduled Distributions</h2>
+        <div className="card overflow-hidden">
+          <div className="p-6 border-b border-gray-100">
+            <h2 className="text-xl font-semibold text-gray-900">Scheduled Distributions</h2>
           </div>
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-200 table">
+              <thead className="bg-transparent">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Token
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Beneficiary
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    CNIC
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Pickup Date
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Pickup Time
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Distribution Center
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Status
-                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Token</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Beneficiary</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">CNIC</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Pickup Date</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Pickup Time</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Distribution Center</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted uppercase tracking-wider">Status</th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
@@ -397,7 +375,7 @@ const FoodScheduling = () => {
                       <span
                         className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
                           schedule.distributedStatus
-                            ? 'bg-green-100 text-green-800'
+                            ? 'badge-success'
                             : 'bg-yellow-100 text-yellow-800'
                         }`}
                       >
